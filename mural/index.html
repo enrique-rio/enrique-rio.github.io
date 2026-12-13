@@ -24,13 +24,13 @@
     position: absolute; display: block; cursor: zoom-in;
     /* Papel al sol: sombra caída hacia abajo a la derecha, como la del árbol,
        y un pelín de la luz y el color de la escena */
-    box-shadow: 2px 3px 5px rgba(20,30,20,.45), 10px 16px 26px rgba(20,30,20,.38);
+    box-shadow: 1px 2px 3px rgba(20,30,20,.5), 4px 7px 12px rgba(20,30,20,.35);
     filter: saturate(.94) contrast(1.03) brightness(.99);
     transition: transform .35s ease, box-shadow .35s ease;
     user-select: none; -webkit-user-drag: none;
   }
   .foto:hover {
-    box-shadow: 3px 5px 8px rgba(20,30,20,.45), 16px 24px 40px rgba(20,30,20,.42);
+    box-shadow: 2px 3px 5px rgba(20,30,20,.5), 7px 11px 18px rgba(20,30,20,.4);
     z-index: 999 !important;
   }
   #ampliada {
@@ -64,10 +64,11 @@
     pared.innerHTML = '';
     if (!fotos.length) return;
     const ancho = pared.clientWidth, alto = pared.clientHeight;
-    // Columnas según cuántas fotos haya: caben en la pared sin salirse
-    const columnas = Math.max(8, Math.ceil(Math.sqrt(fotos.length * ancho / alto)));
-    const celda = ancho / columnas;
-    const alturas = new Array(columnas).fill(0);
+    const cx = ancho / 2, cy = alto / 2;
+    // Crecimiento en ramas desde el centro: la primera foto va en el medio
+    // y cada nueva nace pegada a una anterior, saliendo en una dirección
+    // distinta, como las ramas de un árbol o una enredadera en la pared.
+    const puestas = [];
     fotos.forEach((foto, i) => {
       const rnd = semilla(foto.src);
       const img = document.createElement('img');
@@ -75,22 +76,30 @@
       img.src = foto.src;
       img.alt = foto.alt || '';
       img.loading = 'lazy';
-      const col = i % columnas;
-      // Un poco más ancha que su hueco: pisa a las vecinas como en una pared real
-      const w = Math.min(celda * (0.9 + rnd() * 0.3), 128);
-      const giro = (rnd() * 4.4 - 2.2).toFixed(2);
-      const dx = (rnd() * 0.18 - 0.09) * celda;
+      const w = 68 + rnd() * 26;
+      const giro = (rnd() * 5 - 2.5).toFixed(2);
       img.style.width = w + 'px';
-      img.style.left = (col * celda + (celda - w) / 2 + dx) + 'px';
-      // Ligera perspectiva: la pared no está perfectamente de frente
       img.style.transform = 'perspective(900px) rotateY(-1.6deg) rotate(' + giro + 'deg)';
       img.style.zIndex = i + 1;
       img.addEventListener('load', () => {
         const h = w * img.naturalHeight / img.naturalWidth;
-        const solape = h * (0.05 + rnd() * 0.09);
-        const y = Math.max(0, alturas[col] - solape);
+        let x, y;
+        if (i === 0) {
+          x = cx - w / 2; y = cy - h / 2;
+        } else {
+          // Madre: una foto anterior, con preferencia por las recientes
+          const madre = puestas[Math.max(0, puestas.length - 1 - Math.floor(rnd() * Math.min(4, puestas.length)))];
+          const angulo = rnd() * Math.PI * 2;
+          const paso = (Math.max(w, h) + Math.max(madre.w, madre.h)) * 0.42;
+          x = madre.x + madre.w / 2 + Math.cos(angulo) * paso - w / 2;
+          y = madre.y + madre.h / 2 + Math.sin(angulo) * paso * 0.82 - h / 2;
+          // Si se sale de la pared, se repliega hacia el centro
+          x = Math.min(Math.max(x, 2), ancho - w - 2);
+          y = Math.min(Math.max(y, 2), alto - h - 2);
+        }
+        img.style.left = x + 'px';
         img.style.top = y + 'px';
-        alturas[col] = y + h;
+        puestas.push({ x, y, w, h });
       });
       img.addEventListener('click', () => {
         ampliadaImg.src = foto.src;
