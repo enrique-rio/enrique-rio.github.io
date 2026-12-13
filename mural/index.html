@@ -65,7 +65,7 @@
     if (!fotos.length) return;
     const ancho = pared.clientWidth, alto = pared.clientHeight;
     // Columnas según cuántas fotos haya: caben en la pared sin salirse
-    const columnas = Math.max(4, Math.ceil(Math.sqrt(fotos.length * ancho / alto)));
+    const columnas = Math.max(8, Math.ceil(Math.sqrt(fotos.length * ancho / alto)));
     const celda = ancho / columnas;
     const alturas = new Array(columnas).fill(0);
     fotos.forEach((foto, i) => {
@@ -77,7 +77,7 @@
       img.loading = 'lazy';
       const col = i % columnas;
       // Un poco más ancha que su hueco: pisa a las vecinas como en una pared real
-      const w = Math.min(celda * (0.94 + rnd() * 0.24), 360);
+      const w = Math.min(celda * (0.9 + rnd() * 0.3), 128);
       const giro = (rnd() * 4.4 - 2.2).toFixed(2);
       const dx = (rnd() * 0.18 - 0.09) * celda;
       img.style.width = w + 'px';
