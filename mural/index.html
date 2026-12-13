@@ -25,7 +25,7 @@
     /* Papel al sol: sombra caída hacia abajo a la derecha, como la del árbol,
        y un pelín de la luz y el color de la escena */
     box-shadow: 1px 2px 3px rgba(20,30,20,.5), 4px 7px 12px rgba(20,30,20,.35);
-    filter: saturate(.94) contrast(1.03) brightness(.99);
+    filter: saturate(1.16) contrast(1.05) brightness(1.0);
     transition: transform .35s ease, box-shadow .35s ease;
     user-select: none; -webkit-user-drag: none;
   }
@@ -73,7 +73,6 @@
       const rnd = semilla(foto.src);
       const img = document.createElement('img');
       img.className = 'foto';
-      img.src = foto.src;
       img.alt = foto.alt || '';
       img.loading = 'lazy';
       const w = 68 + rnd() * 26;
@@ -81,7 +80,8 @@
       img.style.width = w + 'px';
       img.style.transform = 'perspective(900px) rotateY(-1.6deg) rotate(' + giro + 'deg)';
       img.style.zIndex = i + 1;
-      img.addEventListener('load', () => {
+      img.src = foto.src;
+      img.decode().catch(() => {}).then(() => {
         const h = w * img.naturalHeight / img.naturalWidth;
         let x, y;
         if (i === 0) {
