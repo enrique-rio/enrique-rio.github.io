@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juegos — Archivo Rio</title>
+<meta name="description" content="Opiniones de videojuegos, elegidos por su disco o su cartucho.">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, 'Times New Roman', serif; background: #171512; color: #ece5d8; min-height: 100vh; }
+  header { padding: 3rem 6vw 1rem; }
+  header h1 { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: normal; letter-spacing: .02em; }
+  header p { color: #a99f8a; margin-top: .5rem; font-style: italic; }
+  /* Estantería */
+  #estanteria { display: flex; flex-wrap: wrap; gap: 2.2rem 1.6rem; padding: 2.5rem 6vw 4rem; align-items: flex-end; }
+  .juego { background: none; border: 0; cursor: pointer; text-align: center; width: 148px; color: inherit; font: inherit; }
+  .juego .soporte { display: block; margin: 0 auto; filter: drop-shadow(0 14px 18px rgba(0,0,0,.55)); transition: transform .3s ease; }
+  .juego:hover .soporte, .juego:focus-visible .soporte { transform: translateY(-10px) rotate(-1.5deg); }
+  .juego .titulo { display: block; margin-top: .8rem; font-size: 1rem; line-height: 1.25; }
+  .juego .plataforma { display: block; margin-top: .2rem; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: #a99f8a; }
+  /* Opinión */
+  #opinion { position: fixed; inset: 0; z-index: 10; display: none; background: rgba(12,10,8,.82); overflow-y: auto; }
+  #opinion.abierta { display: block; }
+  #ficha { max-width: 680px; margin: 6vh auto; background: #211d17; border: 1px solid #3a342a; padding: 2.6rem 2.8rem 3rem; position: relative; }
+  #ficha .soporte { width: 150px; display: block; margin: 0 auto 1.6rem; filter: drop-shadow(0 16px 22px rgba(0,0,0,.6)); }
+  #ficha h2 { font-weight: normal; font-size: 2rem; text-align: center; }
+  #ficha .meta { text-align: center; color: #a99f8a; margin: .6rem 0 1.8rem; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; }
+  #ficha .nota { text-align: center; font-size: 2.6rem; margin-bottom: 1.8rem; }
+  #ficha .nota small { font-size: 1rem; color: #a99f8a; }
+  #ficha p { line-height: 1.75; margin-bottom: 1.1rem; font-size: 1.05rem; }
+  #cerrar { position: absolute; top: .8rem; right: 1.1rem; background: none; border: 0; color: #a99f8a; font-size: 1.7rem; cursor: pointer; line-height: 1; }
+  #cerrar:hover { color: #ece5d8; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Juegos</h1>
+  <p>Cada uno se elige por su disco o su cartucho, como en la estantería.</p>
+</header>
+<main id="estanteria" aria-label="Estantería de juegos"></main>
+
+<div id="opinion" role="dialog" aria-label="Opinión del juego">
+  <article id="ficha">
+    <button id="cerrar" aria-label="Cerrar">×</button>
+    <div id="ficha-soporte"></div>
+    <h2 id="ficha-titulo"></h2>
+    <div class="meta" id="ficha-meta"></div>
+    <div class="nota" id="ficha-nota"></div>
+    <div id="ficha-texto"></div>
+  </article>
+</div>
+
+<script>
+  // Cada juego: su soporte (disco o cartucho según plataforma) es el icono.
+  // tipo: "disco" | "cartucho-switch" | "cartucho-gb" | "cartucho-n64" | "cartucho-snes"
+  const LOREM = [
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+    "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+    "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo."
+  ];
+  const JUEGOS = [
+    { titulo: "The Legend of Zelda: Breath of the Wild", plataforma: "Nintendo Switch", tipo: "cartucho-switch", color: "#2e6f8e", color2: "#7fc4d8", nota: "9,5", horas: "120 h", fecha: "2026" },
+    { titulo: "Elden Ring", plataforma: "PlayStation 5", tipo: "disco", color: "#8a6d2f", color2: "#2b2417", nota: "9", horas: "95 h", fecha: "2026" },
+    { titulo: "Pokémon Rojo", plataforma: "Game Boy", tipo: "cartucho-gb", color: "#b03030", color2: "#f0d8c8", nota: "8,5", horas: "40 h", fecha: "2025" },
+    { titulo: "Super Mario 64", plataforma: "Nintendo 64", tipo: "cartucho-n64", color: "#c23b2e", color2: "#f5e6c8", nota: "9", horas: "25 h", fecha: "2025" },
+    { titulo: "Chrono Trigger", plataforma: "Super Nintendo", tipo: "cartucho-snes", color: "#3a4a7a", color2: "#c8d4f0", nota: "10", horas: "30 h", fecha: "2026" },
+    { titulo: "Halo: Combat Evolved", plataforma: "Xbox", tipo: "disco", color: "#2f5d33", color2: "#10160f", nota: "8", horas: "15 h", fecha: "2025" }
+  ];
+
+  function soporte(j) {
+    const t = j.titulo.length > 26 ? j.titulo.slice(0, 24) + "…" : j.titulo;
+    if (j.tipo === "disco") return `<svg class="soporte" viewBox="0 0 160 160" role="img" aria-label="Disco de ${j.titulo}">
+      <defs><radialGradient id="g${j.color.slice(1)}" cx="38%" cy="34%"><stop offset="0%" stop-color="${j.color2}"/><stop offset="55%" stop-color="${j.color}"/><stop offset="100%" stop-color="#111"/></radialGradient></defs>
+      <circle cx="80" cy="80" r="76" fill="url(#g${j.color.slice(1)})"/>
+      <circle cx="80" cy="80" r="76" fill="none" stroke="rgba(255,255,255,.25)"/>
+      <circle cx="80" cy="80" r="26" fill="rgba(0,0,0,.35)"/>
+      <circle cx="80" cy="80" r="13" fill="#171512" stroke="rgba(255,255,255,.4)"/>
+      <path d="M22 52 A66 66 0 0 1 66 20" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="7" stroke-linecap="round"/>
+      <text x="80" y="122" text-anchor="middle" fill="#f2ead8" font-family="Georgia,serif" font-size="11.5">${t}</text></svg>`;
+    if (j.tipo === "cartucho-switch") return `<svg class="soporte" viewBox="0 0 110 150" role="img" aria-label="Cartucho de ${j.titulo}">
+      <rect x="6" y="4" width="98" height="142" rx="9" fill="#26262a"/>
+      <rect x="14" y="12" width="82" height="104" rx="4" fill="${j.color}"/>
+      <rect x="14" y="12" width="82" height="34" fill="${j.color2}" opacity=".55"/>
+      <text x="55" y="86" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="10.5">${t.split(":")[0]}</text>
+      <g fill="#c9a227">${[0,1,2,3,4,5].map(i=>`<rect x="${26+i*10}" y="126" width="6" height="14"/>`).join("")}</g></svg>`;
+    if (j.tipo === "cartucho-gb") return `<svg class="soporte" viewBox="0 0 130 148" role="img" aria-label="Cartucho de ${j.titulo}">
+      <path d="M8 14 Q8 4 20 4 L104 4 L122 22 L122 140 Q122 144 118 144 L12 144 Q8 144 8 140 Z" fill="#9a9a94"/>
+      <rect x="20" y="34" width="90" height="86" rx="3" fill="${j.color}"/>
+      <rect x="20" y="34" width="90" height="26" fill="${j.color2}" opacity=".6"/>
+      <text x="65" y="96" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="12">${t}</text>
+      <g stroke="#7c7c76" stroke-width="3">${[0,1,2,3,4].map(i=>`<line x1="24" y1="${14+i*4}" x2="82" y2="${14+i*4}"/>`).join("")}</g></svg>`;
+    if (j.tipo === "cartucho-n64") return `<svg class="soporte" viewBox="0 0 140 132" role="img" aria-label="Cartucho de ${j.titulo}">
+      <path d="M10 26 Q10 8 30 8 L110 8 Q130 8 130 26 L130 124 L10 124 Z" fill="#55554f"/>
+      <rect x="24" y="24" width="92" height="72" rx="4" fill="${j.color}"/>
+      <rect x="24" y="24" width="92" height="24" fill="${j.color2}" opacity=".55"/>
+      <text x="70" y="80" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="11.5">${t}</text>
+      <g fill="#3d3d39">${[0,1,2,3,4,5,6].map(i=>`<rect x="${30+i*12}" y="106" width="7" height="12"/>`).join("")}</g></svg>`;
+    return `<svg class="soporte" viewBox="0 0 140 140" role="img" aria-label="Cartucho de ${j.titulo}">
+      <path d="M14 6 L126 6 L126 134 L14 134 Z M14 6 L34 30 L14 30 Z" fill="#8f8f88"/>
+      <rect x="28" y="22" width="84" height="84" rx="3" fill="${j.color}"/>
+      <rect x="28" y="22" width="84" height="28" fill="${j.color2}" opacity=".55"/>
+      <text x="70" y="88" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="11.5">${t}</text>
+      <g fill="#6f6f68">${[0,1,2,3,4,5].map(i=>`<rect x="${36+i*12}" y="116" width="7" height="12"/>`).join("")}</g></svg>`;
+  }
+
+  const estanteria = document.getElementById('estanteria');
+  const opinion = document.getElementById('opinion');
+  JUEGOS.forEach(j => {
+    const b = document.createElement('button');
+    b.className = 'juego';
+    b.innerHTML = soporte(j) + `<span class="titulo">${j.titulo}</span><span class="plataforma">${j.plataforma}</span>`;
+    b.addEventListener('click', () => {
+      document.getElementById('ficha-soporte').innerHTML = soporte(j);
+      document.getElementById('ficha-titulo').textContent = j.titulo;
+      document.getElementById('ficha-meta').textContent = `${j.plataforma} · ${j.horas} · ${j.fecha}`;
+      document.getElementById('ficha-nota').innerHTML = `${j.nota}<small> / 10</small>`;
+      document.getElementById('ficha-texto').innerHTML = LOREM.map(p => `<p>${p}</p>`).join('');
+      opinion.classList.add('abierta');
+      opinion.scrollTop = 0;
+    });
+    estanteria.appendChild(b);
+  });
+  const cerrar = () => opinion.classList.remove('abierta');
+  document.getElementById('cerrar').addEventListener('click', cerrar);
+  opinion.addEventListener('click', e => { if (e.target === opinion) cerrar(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+</script>
+</body>
+</html>
