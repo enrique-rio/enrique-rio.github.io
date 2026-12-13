@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mural</title>
+<meta name="description" content="Una pared de hormigón con fotos pegadas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%239a9a96'/%3E%3C/svg%3E">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    /* Hormigón: base gris, manchas, grano y juntas de encofrado */
+    background-color: #8f8f8b;
+    background-image:
+      radial-gradient(ellipse 90% 60% at 20% 10%, rgba(255,255,255,.10), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 85% 80%, rgba(0,0,0,.14), transparent 65%),
+      radial-gradient(ellipse 40% 30% at 60% 35%, rgba(0,0,0,.07), transparent 70%),
+      radial-gradient(ellipse 30% 45% at 8% 70%, rgba(255,255,255,.06), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.02' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E"),
+      linear-gradient(180deg, #9b9b97 0%, #8a8a86 55%, #7e7e7a 100%);
+    background-blend-mode: normal, normal, normal, normal, overlay, overlay, normal;
+    overflow-x: hidden;
+  }
+  /* Juntas verticales y horizontales del encofrado, muy sutiles */
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background-image:
+      linear-gradient(90deg, transparent calc(33.333% - 1px), rgba(0,0,0,.10) 33.333%, rgba(255,255,255,.05) calc(33.333% + 1px), transparent calc(33.333% + 2px)),
+      linear-gradient(90deg, transparent calc(66.666% - 1px), rgba(0,0,0,.10) 66.666%, rgba(255,255,255,.05) calc(66.666% + 1px), transparent calc(66.666% + 2px)),
+      linear-gradient(180deg, transparent calc(50% - 1px), rgba(0,0,0,.08) 50%, rgba(255,255,255,.04) calc(50% + 1px), transparent calc(50% + 2px));
+  }
+  /* Viñeta suave, como luz de habitación */
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 120% 90% at 50% 42%, transparent 55%, rgba(0,0,0,.28) 100%);
+  }
+  #pared { position: relative; width: 100%; min-height: 100vh; }
+  .foto {
+    position: absolute; display: block; cursor: zoom-in;
+    box-shadow: 0 1px 2px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.38);
+    transition: transform .35s ease, box-shadow .35s ease;
+    user-select: none; -webkit-user-drag: none;
+  }
+  .foto:hover {
+    box-shadow: 0 2px 4px rgba(0,0,0,.35), 0 18px 44px rgba(0,0,0,.45);
+    z-index: 999 !important;
+  }
+  #ampliada {
+    position: fixed; inset: 0; z-index: 1000; display: none;
+    align-items: center; justify-content: center; cursor: zoom-out;
+    background: rgba(12,12,11,.72);
+  }
+  #ampliada img {
+    max-width: 94vw; max-height: 94vh; display: block;
+    box-shadow: 0 24px 80px rgba(0,0,0,.6);
+  }
+  #ampliada.abierta { display: flex; }
+</style>
+</head>
+<body>
+<main id="pared" aria-label="Pared de hormigón con fotos pegadas"></main>
+<div id="ampliada" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+<script>
+  // Cada foto: { "src": "fotos/nombre.jpg", "alt": "descripción" }
+  // La posición, el giro y el tamaño salen de una semilla fija por foto,
+  // así la pared no se recoloca sola al añadir fotos nuevas al final.
+  function semilla(texto) {
+    let h = 2166136261;
+    for (let i = 0; i < texto.length; i++) { h ^= texto.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return function () { h = Math.imul(h ^ (h >>> 15), 2246822519); h ^= h >>> 13; return ((h >>> 0) % 10000) / 10000; };
+  }
+  const pared = document.getElementById('pared');
+  const ampliada = document.getElementById('ampliada');
+  const ampliadaImg = ampliada.querySelector('img');
+
+  function colocar(fotos) {
+    pared.innerHTML = '';
+    const ancho = pared.clientWidth;
+    const columnas = ancho < 640 ? 2 : ancho < 1100 ? 3 : 4;
+    const celda = ancho / columnas;
+    const alturas = new Array(columnas).fill(0);
+    fotos.forEach((foto, i) => {
+      const rnd = semilla(foto.src);
+      const img = document.createElement('img');
+      img.className = 'foto';
+      img.src = foto.src;
+      img.alt = foto.alt || '';
+      img.loading = 'lazy';
+      const col = i % columnas;
+      // Ancho algo mayor que la celda: las fotos se pisan un poco entre sí
+      const w = celda * (0.92 + rnd() * 0.28);
+      const giro = (rnd() * 5 - 2.5).toFixed(2);
+      const desplazamientoX = (rnd() * 0.22 - 0.11) * celda;
+      img.style.width = w + 'px';
+      img.style.left = (col * celda + (celda - w) / 2 + desplazamientoX) + 'px';
+      img.style.transform = 'rotate(' + giro + 'deg)';
+      img.style.zIndex = i + 1;
+      img.addEventListener('load', () => {
+        const h = w * img.naturalHeight / img.naturalWidth;
+        // Solape vertical: cada foto tapa un poco la de encima en su columna
+        const solape = h * (0.04 + rnd() * 0.10);
+        const y = Math.max(0, alturas[col] - solape);
+        img.style.top = y + 'px';
+        alturas[col] = y + h;
+        pared.style.height = Math.max(...alturas, window.innerHeight) + 'px';
+      });
+      img.addEventListener('click', () => {
+        ampliadaImg.src = foto.src;
+        ampliadaImg.alt = foto.alt || '';
+        ampliada.classList.add('abierta');
+      });
+      pared.appendChild(img);
+    });
+    if (!fotos.length) pared.style.height = '100vh';
+  }
+
+  ampliada.addEventListener('click', () => ampliada.classList.remove('abierta'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') ampliada.classList.remove('abierta'); });
+
+  let cache = [];
+  fetch('fotos.json').then(r => r.json()).then(fotos => { cache = fotos; colocar(fotos); })
+    .catch(() => colocar([]));
+  let temporizador;
+  window.addEventListener('resize', () => { clearTimeout(temporizador); temporizador = setTimeout(() => colocar(cache), 200); });
+</script>
+</body>
+</html>
