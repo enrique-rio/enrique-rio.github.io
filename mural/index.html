@@ -34,13 +34,16 @@
   }
   #ampliada img { position: fixed; display: block; box-shadow: 0 24px 80px rgba(0,0,0,.6); }
   #ampliada.abierta { display: block; background: rgba(10,14,10,.74); }
+  /* Solo aparece al navegar con teclado: no es HUD, es el foco */
+  .foto:focus-visible { outline: 2px solid rgba(255,255,255,.9); outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) { #ampliada { transition: none; } }
 </style>
 </head>
 <body>
 <main id="escena" aria-label="Pared de un frontón con fotos pegadas">
   <div id="pared"></div>
 </main>
-<div id="ampliada" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+<div id="ampliada" role="dialog" aria-modal="true" aria-label="Foto ampliada. Flechas para cambiar de foto, Escape para cerrar"><img alt=""></div>
 <script>
   // Cada foto: { "src": "fotos/nombre.jpg", "alt": "descripción" }
   // Posición, giro y tamaño salen de una semilla fija por foto: la pared
@@ -69,6 +72,9 @@
       img.className = 'foto';
       img.alt = foto.alt || '';
       img.loading = 'lazy';
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', (foto.alt || 'Foto') + '. Pulsa Intro para ampliarla');
       const w = 46 + rnd() * 20;
       const giro = (rnd() * 5 - 2.5).toFixed(2);
       img.style.width = w + 'px';
@@ -95,13 +101,18 @@
         img.style.top = y + 'px';
         puestas.push({ x, y, w, h });
       });
-      img.addEventListener('click', () => abrir(img, foto));
+      img.addEventListener('click', () => abrir(img, foto, i));
+      img.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(img, foto, i); }
+      });
       pared.appendChild(img);
     });
   }
 
-  let origen = null;
-  function abrir(img, foto) {
+  let origen = null, indiceAbierta = -1, focoPrevio = null;
+  const sinMovimiento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function abrir(img, foto, indice) {
+    indiceAbierta = indice; focoPrevio = img;
     const r = img.getBoundingClientRect();
     origen = r;
     ampliadaImg.src = foto.src;
@@ -114,7 +125,7 @@
     ampliadaImg.animate([
       { transform: 'translate(' + (r.left - dx) + 'px,' + (r.top - dy) + 'px) scale(' + (r.width / dw) + ',' + (r.height / dh) + ')', transformOrigin: '0 0' },
       { transform: 'translate(0,0) scale(1,1)', transformOrigin: '0 0' }
-    ], { duration: 480, easing: 'cubic-bezier(.22,.9,.28,1)' });
+    ], { duration: sinMovimiento ? 0 : 480, easing: 'cubic-bezier(.22,.9,.28,1)' });
   }
   function cerrar() {
     if (!ampliada.classList.contains('abierta')) return;
@@ -125,11 +136,19 @@
     const anim = ampliadaImg.animate([
       { transform: 'translate(0,0) scale(1,1)', transformOrigin: '0 0' },
       { transform: 'translate(' + (r.left - dx) + 'px,' + (r.top - dy) + 'px) scale(' + (r.width / dw) + ',' + (r.height / dh) + ')', transformOrigin: '0 0' }
-    ], { duration: 380, easing: 'cubic-bezier(.5,0,.75,.4)' });
-    anim.onfinish = () => { ampliada.style.display = ''; };
+    ], { duration: sinMovimiento ? 0 : 380, easing: 'cubic-bezier(.5,0,.75,.4)' });
+    anim.onfinish = () => { ampliada.style.display = ''; if (focoPrevio) focoPrevio.focus({ preventScroll: true }); };
   }
   ampliada.addEventListener('click', cerrar);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') cerrar();
+    if (!ampliada.classList.contains('abierta') || !cache.length) return;
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const paso = e.key === 'ArrowRight' ? 1 : -1;
+    const siguiente = (indiceAbierta + paso + cache.length) % cache.length;
+    const miniatura = pared.children[siguiente];
+    if (miniatura) abrir(miniatura, cache[siguiente], siguiente);
+  });
 
   let cache = [];
   fetch('fotos.json').then(r => r.json()).then(fotos => { cache = fotos; colocar(fotos); })
