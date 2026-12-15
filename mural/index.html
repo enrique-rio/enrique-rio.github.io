@@ -88,23 +88,36 @@
       return { foto, img, rnd, w };
     });
     await Promise.all(piezas.map(pieza => pieza.img.decode().catch(() => {})));
-    // Crecimiento en ramas desde el centro, siempre en el mismo orden:
-    // la primera foto va en el medio y cada nueva nace pegada a una anterior.
+    // Expansión desde el centro como un agujero negro: cada foto nace en
+    // una dirección distinta (ángulo áureo con variación por semilla) y el
+    // radio crece con la raíz del número de fotos, como ramas que salen
+    // hacia todas partes. Si el hueco está ocupado, gira buscando sitio
+    // para que apenas se superpongan.
     const puestas = [];
     piezas.forEach((pieza, i) => {
       const { img, rnd, w } = pieza;
       const h = w * img.naturalHeight / img.naturalWidth;
-      let x, y;
-      if (i === 0) {
-        x = cx - w / 2; y = cy - h / 2;
-      } else {
-        const madre = puestas[Math.max(0, puestas.length - 1 - Math.floor(rnd() * Math.min(4, puestas.length)))];
-        const angulo = rnd() * Math.PI * 2;
-        const paso = (Math.max(w, h) + Math.max(madre.w, madre.h)) * 0.42;
-        x = madre.x + madre.w / 2 + Math.cos(angulo) * paso - w / 2;
-        y = madre.y + madre.h / 2 + Math.sin(angulo) * paso * 0.82 - h / 2;
-        x = Math.min(Math.max(x, 2), ancho - w - 2);
-        y = Math.min(Math.max(y, 2), alto - h - 2);
+      let x = cx - w / 2, y = cy - h / 2;
+      if (i > 0) {
+        const base = i * 2.39996 + (rnd() - 0.5) * 0.9;
+        let mejor = null;
+        for (let intento = 0; intento < 60; intento++) {
+          const angulo = base + intento * 0.55;
+          const radio = 26 * Math.sqrt(i) + intento * 7;
+          const px = cx + Math.cos(angulo) * radio * 1.35 - w / 2;
+          const py = cy + Math.sin(angulo) * radio * 0.8 - h / 2;
+          const qx = Math.min(Math.max(px, 2), ancho - w - 2);
+          const qy = Math.min(Math.max(py, 2), alto - h - 2);
+          let choque = 0;
+          for (const otra of puestas) {
+            const solapeX = Math.min(qx + w, otra.x + otra.w) - Math.max(qx, otra.x);
+            const solapeY = Math.min(qy + h, otra.y + otra.h) - Math.max(qy, otra.y);
+            if (solapeX > 0 && solapeY > 0) choque += solapeX * solapeY;
+          }
+          if (!mejor || choque < mejor.choque) mejor = { x: qx, y: qy, choque };
+          if (choque === 0) break;
+        }
+        x = mejor.x; y = mejor.y;
       }
       img.style.left = x + 'px';
       img.style.top = y + 'px';
