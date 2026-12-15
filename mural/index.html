@@ -155,7 +155,7 @@
   });
 
   let cache = [];
-  fetch('fotos.json').then(r => r.json()).then(fotos => { cache = fotos; colocar(fotos); })
+  fetch('fotos.json?v=' + Date.now()).then(r => r.json()).then(fotos => { cache = fotos; colocar(fotos); })
     .catch(() => colocar([]));
   let temporizador;
   window.addEventListener('resize', () => { clearTimeout(temporizador); temporizador = setTimeout(() => colocar(cache), 200); });
