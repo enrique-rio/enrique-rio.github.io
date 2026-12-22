@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 — Archivo Rio</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#080a09;--ink:#f2f5ed;--muted:#a5aea2;--line:#353d34;--coral:#d3ff00;--blue:#ae82ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;background-image:linear-gradient(rgba(211,255,0,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(211,255,0,.028) 1px,transparent 1px);background-size:48px 48px}
+.wrap{width:min(1120px,calc(100% - 48px));margin:auto;min-height:100vh;display:flex;flex-direction:column}
+.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.brand{font-weight:800;letter-spacing:-.06em;font-size:21px;color:inherit;text-decoration:none}.brand i{font-style:normal;color:var(--coral)}
+.lang-toggle{background:none;border:1px solid var(--line);color:var(--muted);font:700 11px Consolas,monospace;letter-spacing:.1em;padding:6px 10px;cursor:pointer;border-radius:100px}.lang-toggle b{color:var(--coral)}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:70px 0}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.17em;color:var(--muted);font-weight:700}
+.eyebrow:before{content:"";display:inline-block;width:7px;height:7px;background:var(--coral);margin:0 9px 1px 0}
+h1{font:750 clamp(64px,12vw,150px)/.95 Bahnschrift,'Arial Narrow',Arial,sans-serif;letter-spacing:-.06em;margin:20px 0 14px}
+h1 em{font-style:normal;color:var(--coral)}
+p{color:var(--muted);font-size:18px;max-width:560px;margin:0 0 30px}
+.links{display:flex;gap:11px;flex-wrap:wrap}
+.links a{border:1px solid var(--line);border-radius:100px;padding:10px 15px;font-size:13px;color:var(--ink);text-decoration:none}
+.links a:before{content:'↗';color:var(--coral);margin-right:7px}
+.links a:hover{border-color:var(--coral);color:var(--coral)}
+footer{padding:22px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="nav"><a class="brand" href="/">Archivo Rio<i>.</i></a><button class="lang-toggle" id="langToggle" type="button"><b>ES</b> / EN</button></header>
+<main>
+<div class="eyebrow" id="kicker">Error 404 · Sin señal</div>
+<h1 id="title">Aquí no hay <em>nada</em>.</h1>
+<p id="copy">Esta página no existe, se ha movido o el enlace venía mal escrito. Como un plano que se quedó fuera del montaje final.</p>
+<nav class="links">
+<a href="/" id="lHome">Volver al inicio</a>
+</nav>
+</main>
+<footer><span>Archivo Rio · Enrique Rio</span><span id="foot">Hecho con intención.</span></footer>
+</div>
+<script>
+var T={es:{kicker:'Error 404 · Sin señal',title:'Aquí no hay <em>nada</em>.',copy:'Esta página no existe, se ha movido o el enlace venía mal escrito. Como un plano que se quedó fuera del montaje final.',lHome:'Volver al inicio',foot:'Hecho con intención.'},
+en:{kicker:'Error 404 · No signal',title:'There is <em>nothing</em> here.',copy:'This page does not exist, has moved, or the link was mistyped. Like a shot left out of the final edit.',lHome:'Back home',foot:'Made with intention.'}};
+function setLang(l){document.documentElement.lang=l;for(var k in T[l])document.getElementById(k).innerHTML=T[l][k];
+document.getElementById('langToggle').innerHTML=l==='en'?'ES / <b>EN</b>':'<b>ES</b> / EN';
+try{localStorage.setItem('archivo-rio-lang',l)}catch(e){}}
+var saved='es';try{saved=localStorage.getItem('archivo-rio-lang')||'es'}catch(e){}
+if(saved==='en')setLang('en');
+document.getElementById('langToggle').addEventListener('click',function(){setLang(document.documentElement.lang==='en'?'es':'en')});
+</script>
+</body>
+</html>
