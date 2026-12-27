@@ -1,236 +1,68 @@
 <!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Archivo Rio — Enrique Rio</title>
-<meta name="description" content="Portfolio de Enrique Rio: edición, crítica de cine y videojuegos y cultura digital. Consolas, internet y proyectos audiovisuales.">
-<meta property="og:type" content="website"><meta property="og:title" content="Archivo Rio — Enrique Rio">
-<meta property="og:description" content="Edición, crítica de cine y videojuegos y cultura digital.">
-<meta property="og:url" content="https://enrique-rio.github.io/"><meta property="og:image" content="https://enrique-rio.github.io/og.svg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b1220'/%3E%3Ctext x='8' y='44' font-family='Georgia' font-size='34' fill='%23fff'%3ER%3C/text%3E%3Ccircle cx='48' cy='42' r='6' fill='%235ea8ff'/%3E%3C/svg%3E">
+<meta name="description" content="Portfolio de Enrique Rio, editor y guionista audiovisual interesado en cine, videojuegos y cultura digital.">
+<meta property="og:title" content="Archivo Rio — Enrique Rio"><meta property="og:description" content="Edición audiovisual, cine, videojuegos y cultura digital."><meta property="og:type" content="website"><meta property="og:url" content="https://enrique-rio.github.io/"><meta property="og:image" content="https://enrique-rio.github.io/og.svg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b1220'/%3E%3Ctext x='7' y='44' font-family='Georgia' font-size='34' fill='white'%3ER%3C/text%3E%3Ccircle cx='48' cy='42' r='6' fill='%235ea8ff'/%3E%3C/svg%3E">
 <style>
-/* B3a: caos SOLO en tipografías, papel y notas.
-   Estructura: cajas, sidebar, badges y etiquetas perfectamente alineados y rectos.
-   Sin rotaciones en ninguna parte. Oscuro/azul, fuera lima y morado. */
-*{box-sizing:border-box}
-html{scroll-behavior:auto}
-body{margin:0;background:#11151c;color:#e8e2d4;font-family:Verdana,Geneva,Tahoma,sans-serif;font-size:14px;line-height:1.55}
-a{color:#1d4e89}
-a:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
-.wrap{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:#d8cfb8;color:#1c1a15;font:15px/1.6 Verdana,Geneva,sans-serif}a{color:#174c89;text-underline-offset:3px}button,summary{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #408df1;outline-offset:3px}h1,h2,h3,h4,p{margin:0}h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;line-height:1.12}h1{font-size:clamp(35px,5.5vw,76px);letter-spacing:-.045em}h2{font-size:clamp(28px,3.8vw,48px);letter-spacing:-.04em}h3{font-size:24px}p+p{margin-top:10px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+.rail,.mobile-head{background:#0b1220;color:#e3eaf5;font-family:"Courier New",monospace}
+.rail{position:sticky;top:0;height:100dvh;overflow:auto;padding:20px 14px;border-right:3px solid #000}
+.logo{font:30px/1 Georgia,serif;color:#fff;text-decoration:none;display:inline-block}.logo b{color:#70aaff}.sub{color:#a6bad3;font:12px/1.5 "Courier New",monospace;margin:7px 0 16px}
+nav,.social{display:grid;gap:6px}nav a,.social a,.language{display:block;color:#e1e9f5;text-decoration:none;background:#142034;border:1px solid #34465d;padding:8px 10px;font:13px/1.35 "Courier New",monospace}
+nav a:hover,.social a:hover,.language:hover{border-color:#70aaff}nav small{color:#9cb7d8;margin-right:5px}.social{margin-top:22px}.social a{font-size:12px}.language{margin-top:14px;width:100%;text-align:left}
+.mobile-head{display:none}
+main{min-width:0;padding:clamp(16px,2.4vw,36px);background-color:#d8cfb8;background-image:radial-gradient(#00000015 1px,transparent 1px),radial-gradient(ellipse at 12% 8%,#0000000c,transparent 60%);background-size:7px 7px,auto}
+.content{max-width:1220px;margin:auto}section{margin-bottom:clamp(38px,6vw,80px);scroll-margin-top:12px}
+.kicker,.eyebrow,.status,.caption,.foot{font:700 11px/1.45 "Courier New",monospace;letter-spacing:.07em;text-transform:uppercase}
+.kicker,.eyebrow{margin-bottom:8px}.head,.feature,.work,.panel,.clip,.note-window{border:2px solid #171717;box-shadow:4px 4px 0 #1113}
+.head{padding:clamp(15px,2vw,26px);background:#cfe2f7;margin-bottom:16px}.head p{max-width:760px;margin-top:8px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:stretch}
+.hero-copy{background:#cfe2f7;border:3px solid #171717;box-shadow:5px 5px 0 #1113;padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.hero-copy p{max-width:620px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:4px}.action{display:inline-block;background:#142034;color:#fff;padding:9px 13px;border:2px solid #171717;text-decoration:none;font:700 13px/1.4 "Courier New",monospace}
+.feature{background:#f4ecd8;min-width:0}.visual{position:relative;display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;background:repeating-linear-gradient(0deg,#ffffff12 0 1px,transparent 1px 5px),linear-gradient(135deg,#18314e,#0b1220);color:#e2ebfa}
+.visual:before{content:"";position:absolute;inset:12% 9%;border:1px solid #83a6ce88}.visual b{font:400 36px Georgia,serif}.visual .caption{position:absolute;bottom:8px;left:12px;color:#c4d6ec;font-size:10px}.feature-body,.work-body,.panel,.clip{padding:16px}
+.feature-body p,.work-body p,.panel p{margin-top:7px}.feature-body h2{font-size:28px}.status{border-top:1px dashed #817867;padding-top:9px;margin-top:12px;color:#544b3e}
+.section-title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}.section-title .kicker{color:#4b453a;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.work,.panel,.clip{background:#f7f1de;min-width:0}.work{overflow:hidden}.art{height:auto;aspect-ratio:16/7;display:flex;align-items:center;justify-content:space-between;padding:10px;color:#fff;background:repeating-linear-gradient(90deg,#ffffff18 0 1px,transparent 1px 20px),#24456b;font:11px "Courier New",monospace}.art b{font:32px Georgia,serif}.art.green{background-color:#255d3e}.art.brown{background-color:#765436}.art.dark{background-color:#242a38}
+.panel{padding:18px}.panel h3{margin:5px 0 8px}.panel a{display:inline-block;margin-top:8px}.note{font:italic 15px/1.4 "Segoe Print",cursive;color:#81382a}.split{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.collab{background:#e8dfca}.clip{padding:10px}.clip h4{margin-top:9px;font-size:18px}.video-slot{aspect-ratio:16/9;background:#101a2a;display:grid;place-items:center;position:relative}.video-slot iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.play{background:#d6e5f6;color:#111;border:2px solid #000;padding:7px;font:700 12px "Courier New",monospace}.clip a{font-size:12px}
+.group-logo{display:block;object-fit:cover;border:2px solid #171717;margin-bottom:10px}.lab{background:#165535;color:#f0fff4;border:3px solid #07351f;padding:18px;background-image:repeating-linear-gradient(0deg,#ffffff12 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,#ffffff12 0 1px,transparent 1px 22px)}.lab .panel{color:#1c1a15}.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.fact{border-top:1px solid #948a75;padding-top:8px}.fact strong{display:block;font-family:"Courier New",monospace;font-size:12px}
+footer{border-top:2px solid #171717;padding:16px 0;display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.note-window{background:#f7f1de;padding:0;max-width:340px}.note-window summary{padding:8px 12px;background:#cfe2f7;font:700 12px "Courier New",monospace}.note-window p{padding:12px;font-size:14px}
+@media(max-width:1050px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}}
+@media(max-width:760px){html{scroll-padding-top:74px}.layout{grid-template-columns:minmax(0,1fr)}.rail{display:none}.mobile-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;padding:10px 14px;border-bottom:2px solid #000;gap:10px}.mobile-head .logo{font-size:23px}.mobile-head details{position:relative}.mobile-head summary{list-style:none;padding:7px 10px;border:1px solid #6684aa}.mobile-head summary::-webkit-details-marker{display:none}.mobile-head .menu{position:absolute;right:0;top:calc(100% + 10px);width:min(310px,calc(100vw - 28px));max-height:calc(100dvh - 65px);overflow:auto;background:#0b1220;border:2px solid #000;padding:10px;box-shadow:3px 4px 0 #0005}.mobile-head .social{margin-top:10px}main{padding:14px}.grid,.grid2,.split,.facts{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.hero-copy{padding:18px}.head{padding:14px}.section-title{gap:5px}section{scroll-margin-top:6px}nav a,.social a,.language{min-height:40px}}
+@media(max-height:500px) and (orientation:landscape) and (min-width:540px){.layout{grid-template-columns:150px minmax(0,1fr)}.rail{display:block;padding:9px}.rail .logo{font-size:22px}.mobile-head{display:none}main{padding:12px}.grid,.grid2,.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-copy{padding:14px}html{scroll-padding-top:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* ---------- sidebar: todo recto, misma x, mismo ancho ---------- */
-aside{background:#0b1220;border-right:3px solid #000;padding:18px 14px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.logo{font-family:Georgia,"Times New Roman",serif;font-size:28px;line-height:1;color:#fff}
-.logo b{color:#5ea8ff}
-.sub{font-family:"Courier New",Courier,monospace;font-size:11px;color:#9fb4cc;margin:8px 0 18px}
-nav{display:grid;gap:6px}
-nav a{display:block;color:#dbe7f5;text-decoration:none;padding:7px 8px;border:1px solid #26344a;background:#101a2a;font-family:"Courier New",Courier,monospace;font-size:12px}
-nav a:hover{border-color:#5ea8ff}
-nav a.on{background:#1d4e89;color:#fff;border-color:#5ea8ff}
-.badges{margin-top:18px;display:grid;gap:6px}
-.badge{display:block;text-align:center;text-decoration:none;border:2px solid #000;padding:6px 4px;font-family:"Courier New",Courier,monospace;font-weight:bold;font-size:11px;color:#fff}
-.badge:hover{text-decoration:underline}
-.b1{background:#007a3d}              /* letterboxd: verde oscuro, sin lima */
-.b2{background:#35507a}              /* backloggd: azul */
-.b3{background:#8a2b20}              /* instagram: rojo sucio, sin morado */
-.b4{background:#444}
-.count{font-family:"Courier New",Courier,monospace;font-size:11px;color:#8fa3ba;margin-top:16px;border:1px dashed #3a4a63;padding:8px}
+.hero-role{font:700 clamp(15px,1.8vw,22px)/1.35 "Courier New",monospace;color:#244b78}.hero-copy h1{font-size:clamp(42px,6.4vw,86px)}.skills-panel .visual{aspect-ratio:16/6}.skill-list{display:grid;gap:8px}.skill-list>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid #a69b83;padding-top:7px}.skill-list strong{font:700 13px "Courier New",monospace}.skill-list>div>span{font-size:12px;text-align:right}.archive-collab{margin-top:32px;padding-top:22px;border-top:2px solid #171717;scroll-margin-top:12px}.notebook-intro{margin-bottom:14px;max-width:760px}.notebook-topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:16px}.notebook-topics h3{font-size:21px}.notebook-topics .eyebrow{color:#345475}
+@media(max-width:1050px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.notebook-topics{grid-template-columns:minmax(0,1fr)}.skill-list>div{flex-wrap:wrap;gap:4px}.hero-copy h1{font-size:clamp(38px,10vw,64px)}}
+</style></head>
+<body><div class="layout">
+<aside class="rail"><a class="logo" href="#inicio">archivo <b>rio.</b></a><p class="sub">Enrique Rio · <span data-en="digital culture">cultura digital</span></p><nav aria-label="Navigation"><a href="#inicio"><small>01</small> <span data-en="Home">Inicio</span></a><a href="#obras"><small>02</small> <span data-en="Works">Obras</span></a><a href="#cuaderno"><small>03</small> <span data-en="Notebook">Cuaderno</span></a><a href="#seis-pelas"><small>↳</small> Seis Pelas</a><a href="#exploraciones"><small>05</small> <span data-en="Lab">Laboratorio</span></a><a href="#sobre-mi"><small>06</small> <span data-en="About">Sobre mí</span></a><a href="#contacto"><small>07</small> <span data-en="Contact">Contacto</span></a></nav><div class="social"><a href="https://letterboxd.com/Quifque/">Letterboxd ↗</a><a href="https://www.backloggd.com/u/Quifque/">Backloggd ↗</a><a href="https://instagram.com/quifque">Instagram ↗</a></div><button class="language" type="button">ES / EN</button></aside>
+<div class="mobile-head"><a class="logo" href="#inicio">archivo <b>rio.</b></a><details><summary><span data-en="Menu">Menú</span> ▾</summary><div class="menu"><nav aria-label="Navegación"><a href="#inicio"><small>01</small> <span data-en="Home">Inicio</span></a><a href="#obras"><small>02</small> <span data-en="Works">Obras</span></a><a href="#cuaderno"><small>03</small> <span data-en="Notebook">Cuaderno</span></a><a href="#seis-pelas"><small>↳</small> Seis Pelas</a><a href="#exploraciones"><small>05</small> <span data-en="Lab">Laboratorio</span></a><a href="#sobre-mi"><small>06</small> <span data-en="About">Sobre mí</span></a><a href="#contacto"><small>07</small> <span data-en="Contact">Contacto</span></a></nav><div class="social"><a href="https://letterboxd.com/Quifque/">Letterboxd ↗</a><a href="https://www.backloggd.com/u/Quifque/">Backloggd ↗</a><a href="https://instagram.com/quifque">Instagram ↗</a></div><button class="language" type="button">ES / EN</button></div></details></div>
+<main><div class="content">
+<section id="inicio"><div class="hero"><div class="hero-copy"><div class="kicker"><span data-en="Personal archive · Salamanca / Madrid">Archivo personal · Salamanca / Madrid</span></div><h1>Enrique Rio</h1><p class="hero-role"><span data-en="Editor · Screenwriter · Digital culture">Editor · Guionista · Cultura digital</span></p><p><span data-en="I study Audiovisual Creation and Communication at the University of Salamanca. I work with editing, screenwriting and moving images. My interests include film, games and internet culture.">Estudio Creación y Comunicación Audiovisual en la Universidad de Salamanca. Trabajo con la edición, el guion y la imagen en movimiento. Me interesan el cine, los videojuegos y la cultura de internet.</span></p><div class="actions"><a class="action" href="#obras"><span data-en="Explore the archive">Explorar el archivo</span> ↓</a><a class="action" href="#sobre-mi"><span data-en="More about me">Más sobre mí</span></a></div></div><aside class="feature skills-panel"><div class="visual"><!-- Espacio para un futuro retrato propio. --><b>ER</b><span class="caption">FIG. 01 / ENRIQUE RIO</span></div><div class="feature-body"><div class="eyebrow"><span data-en="Skills">Habilidades</span></div><div class="skill-list"><div><strong><span data-en="Editing">Edición</span></strong><span>Adobe</span></div><div><strong><span data-en="Storytelling">Narrativa</span></strong><span><span data-en="Writing and criticism">Guion y crítica</span></span></div><div><strong><span data-en="Communication">Comunicación</span></strong><span><span data-en="Social media">Redes sociales</span></span></div><div><strong><span data-en="Technology">Tecnología</span></strong><span><span data-en="Computing and digital tools">Informática y herramientas digitales</span></span></div></div></div></aside></div></section>
+<section id="obras"><div class="section-title"><span class="kicker">01 / <span data-en="ARCHIVE">ARCHIVO</span></span><h2><span data-en="Works and projects">Obras y proyectos</span></h2></div><div class="grid">
+<article class="work"><div class="art " aria-hidden="true"><span>AR / 01</span><b>▥</b><span>ARCHIVO RIO</span></div><div class="work-body"><div class="eyebrow"><span data-en="Video essay">Videoensayo</span></div><h3><span data-en="Video essay on games">Videoensayo sobre videojuegos</span></h3><p><span data-en="An audiovisual look at game language, design and worlds.">Una lectura audiovisual del lenguaje, el diseño y los mundos del videojuego.</span></p><div class="status"><span data-en="In preparation">En preparación</span></div></div></article>
+<article class="work"><div class="art green" aria-hidden="true"><span>AR / 02</span><b>▥</b><span>ARCHIVO RIO</span></div><div class="work-body"><div class="eyebrow"><span data-en="Report">Reportaje</span></div><h3><span data-en="Transmedia report">Reportaje transmedia</span></h3><p><span data-en="A story told across different formats and platforms.">Una historia que se construye a través de distintos formatos y plataformas.</span></p><div class="status"><span data-en="In preparation">En preparación</span></div></div></article>
+<article class="work"><div class="art brown" aria-hidden="true"><span>AR / 03</span><b>▥</b><span>ARCHIVO RIO</span></div><div class="work-body"><div class="eyebrow"><span data-en="Interactive creation">Creación interactiva</span></div><h3><span data-en="Stardew Valley mod">Mod de Stardew Valley</span></h3><p><span data-en="An exploration of video game creation and modding.">Una exploración de la creación y modificación de videojuegos.</span></p><div class="status"><span data-en="Personal project · In progress">Proyecto personal · En desarrollo</span></div></div></article>
+<article class="work"><div class="video-slot"><button type="button" class="play" data-video="v-ELbB14AeE" data-title="C H A N Q — Mi Rojizo Corazón">▶ <span data-en="Play">Reproducir</span> · C H A N Q — Mi Rojizo Corazón</button></div><div class="work-body"><div class="eyebrow"><span data-en="Editing">Edición</span></div><h3><span data-en="Music videos">Videoclips</span></h3><p><span data-en="Two clips for a friend. I directed and shot one of them. The videos and credits will appear here.">Dos clips para un amigo. Uno de ellos dirigido y rodado por mí. Aquí reuniré los vídeos y sus créditos.</span></p><div class="status"><span data-en="Direction · Camera · Editing">Dirección · Cámara · Edición</span></div><p><a href="https://www.youtube.com/watch?v=v-ELbB14AeE"><span data-en="Watch on YouTube">Ver en YouTube</span> ↗</a></p></div></article>
+</div><div id="seis-pelas" class="archive-collab"><div class="section-title"><span class="kicker"><span data-en="Archive / collective">Archivo / colectivo</span></span><h2>Seis Pelas</h2></div><div class="panel collab"><img class="group-logo" src="https://yt3.googleusercontent.com/zeqkPnLabCN_ptS07RCeFen1msdcuJ2p7LjttxUFSfcZkzyhUE5_SAZlINLwR-w-YC7bYiK8=s160-c-k-c0x00ffffff-no-rj" alt="Seis Pelas" width="56" height="56"><p><span data-en="I am part of the audiovisual collective as an actor, screenwriter and technician. I also plan and publish social content.">Formo parte del colectivo audiovisual como actor, guionista y técnico. También planifico y publico contenido para sus redes.</span></p><div class="status"><span data-en="366,000 views · collective result">366.000 visualizaciones · resultado del colectivo</span></div><p><a href="https://www.youtube.com/@seispelas">YouTube ↗</a> · <a href="https://www.instagram.com/seis.pelas/">Instagram ↗</a> · <a href="https://www.tiktok.com/@seis.pelas">TikTok ↗</a></p></div><div class="panel reel-placeholder" style="margin-top:16px"><div class="eyebrow"><span data-en="Scene montage · media pending">Montaje de planos · material pendiente</span></div><p><span data-en="Space for the collective’s highlights reel.">Espacio para el montaje de planos destacados del colectivo.</span></p></div><h3 style="margin:18px 0 12px"><span data-en="Collective shorts">Cortos del grupo</span></h3><div class="grid"><article class="clip"><div class="video-slot"><button type="button" class="play" data-video="4G2qDZLCGhM" data-title="La Sala">▶ <span data-en="Play">Reproducir</span> · La Sala</button></div><h4>La Sala</h4><a href="https://www.youtube.com/watch?v=4G2qDZLCGhM"><span data-en="Watch on YouTube">Ver en YouTube</span> ↗</a></article><article class="clip"><div class="video-slot"><button type="button" class="play" data-video="gT90f00a43U" data-title="Cenizas">▶ <span data-en="Play">Reproducir</span> · Cenizas</button></div><h4>Cenizas</h4><a href="https://www.youtube.com/watch?v=gT90f00a43U"><span data-en="Watch on YouTube">Ver en YouTube</span> ↗</a></article><article class="clip"><div class="video-slot"><button type="button" class="play" data-video="xyjN12RLN60" data-title="Mala Leche">▶ <span data-en="Play">Reproducir</span> · Mala Leche</button></div><h4>Mala Leche</h4><a href="https://www.youtube.com/watch?v=xyjN12RLN60"><span data-en="Watch on YouTube">Ver en YouTube</span> ↗</a></article></div></div></section>
+<section id="cuaderno"><div class="section-title"><span class="kicker">02 / <span data-en="NOTEBOOK">CUADERNO</span></span><h2><span data-en="Cultural notebook">Cuaderno cultural</span></h2></div><div class="notebook-intro"><p><span data-en="A notebook for taking a closer look at how films and games work.">Un cuaderno para mirar de cerca cómo funcionan las películas y los videojuegos.</span></p></div><div class="notebook-topics"><article class="panel"><div class="eyebrow"><span data-en="Reading focus 01">Línea de lectura 01</span></div><h3><span data-en="Editing and rhythm">Montaje y ritmo</span></h3><p><span data-en="How shot length, cuts and sound change a scene.">Cómo cambia una escena cuando varían la duración del plano, el corte y el sonido.</span></p></article><article class="panel"><div class="eyebrow"><span data-en="Reading focus 02">Línea de lectura 02</span></div><h3><span data-en="Mechanics and stories">Mecánicas y relatos</span></h3><p><span data-en="How a game's choices and rules build its narrative.">Cómo las decisiones y las reglas de un juego construyen su narrativa.</span></p></article><article class="panel"><div class="eyebrow"><span data-en="Reading focus 03">Línea de lectura 03</span></div><h3><span data-en="Internet culture">Cultura de internet</span></h3><p><span data-en="How communities reinterpret and share works online.">Cómo las comunidades reinterpretan y comparten las obras en línea.</span></p></article></div><div class="grid2"><article class="panel"><div class="eyebrow"><span data-en="Film">Cine</span></div><h3>Letterboxd</h3><p><span data-en="Film diary, reviews and lists.">Diario de películas, críticas y listas.</span></p><a href="https://letterboxd.com/Quifque/">@Quifque ↗</a></article><article class="panel"><div class="eyebrow"><span data-en="Games">Videojuegos</span></div><h3>Backloggd</h3><p><span data-en="Notes on mechanics, narrative and game design.">Notas sobre mecánicas, narrativa y diseño de juegos.</span></p><a href="https://www.backloggd.com/u/Quifque/">@Quifque ↗</a></article></div></section>
 
-/* ---------- papel sucio: manchas y grano, sin tocar la rejilla ---------- */
-main{
-  background-color:#d8cfb8;
-  background-image:
-    radial-gradient(ellipse 420px 180px at 12% 8%, #00000012, transparent 70%),
-    radial-gradient(ellipse 520px 240px at 88% 30%, #6b4f1e14, transparent 70%),
-    radial-gradient(ellipse 380px 200px at 30% 92%, #00000010, transparent 70%),
-    radial-gradient(#00000014 1px, transparent 1px);
-  background-size:auto,auto,auto,7px 7px;
-  color:#1c1a15;padding:22px;
-}
-.sec{display:none}
-.sec.on{display:block}
-.head{border:3px solid #111;padding:14px 16px;margin-bottom:14px;background:#f0e7d0;box-shadow:5px 5px 0 #1111112e}
-.head.blue{background:#cfe2f7}
-.head.green{background:#d7ecd9}
-.head.black{background:#151515;color:#f2f2f2}
-.head.brown{background:#ead9c2}
-.kicker{font-family:"Courier New",Courier,monospace;font-size:11px;text-transform:uppercase;letter-spacing:1px}
-h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(28px,5vw,52px);line-height:.95;margin:4px 0}
-h2{font-family:Georgia,"Times New Roman",serif;margin:0 0 6px;font-size:20px}
-p{margin:6px 0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:stretch}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:stretch}
-.card{background:#f7f1de;border:2px solid #111;padding:14px;box-shadow:4px 4px 0 #11111133;height:100%}
-.tag{font-family:"Courier New",Courier,monospace;font-size:11px;background:#111;color:#fff;display:inline-block;padding:2px 6px;margin-bottom:8px}
-.note{font-family:"Comic Sans MS","Segoe Print",cursive;color:#8a2b20;font-size:13px}
-.mono{font-family:"Courier New",Courier,monospace;font-size:12px}
-.vid{aspect-ratio:16/9;background:#111;color:#ddd;display:grid;place-items:center;border:2px solid #111;font-family:"Courier New",Courier,monospace;text-align:center;padding:12px}
-.rec{color:#ff3b30;font-weight:bold}
-.pcb{background:#0d5c34;color:#eafff1;border:3px solid #063d22;padding:16px;box-shadow:5px 5px 0 #1111112e;
-  background-image:repeating-linear-gradient(0deg,transparent 0 22px,#ffffff14 22px 23px),repeating-linear-gradient(90deg,transparent 0 22px,#ffffff14 22px 23px)}
-.pcb .card{color:#1c1a15}
-/* etiqueta recta, como todo lo demás: nada rotado */
-.sticker{display:inline-block;background:#ffd23f;color:#111;border:2px solid #111;padding:3px 8px;font-family:"Courier New",Courier,monospace;font-weight:bold;font-size:12px}
-.row{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:stretch;margin-bottom:10px}
-.row .lab{border:2px solid #111;padding:12px;font-family:"Courier New",Courier,monospace;font-weight:bold}
-.diary{margin-top:12px}
-.diary .card{margin-bottom:10px}
-.foot{font-family:"Courier New",Courier,monospace;font-size:11px;margin-top:16px;color:#444}
-s{text-decoration-thickness:2px}
-
-/* ---------- móvil vertical: sidebar a cabecera, una columna ---------- */
-@media(max-width:760px){
-  .wrap{grid-template-columns:1fr}
-  aside{position:static;height:auto;overflow:visible;border-right:none;border-bottom:3px solid #000}
-  nav{grid-template-columns:repeat(2,1fr)}
-  .badges{grid-template-columns:repeat(2,1fr)}
-  main{padding:14px}
-  .grid,.grid2{grid-template-columns:1fr}
-  .row{grid-template-columns:86px 1fr}
-}
-/* ---------- móvil horizontal: sidebar estrecha, hero sin comerse la pantalla ---------- */
-@media(max-height:500px) and (orientation:landscape){
-  .wrap{grid-template-columns:170px 1fr}
-  aside{padding:10px}
-  .logo{font-size:20px}
-  .sub{margin:6px 0 10px}
-  h1{font-size:30px}
-  main{padding:12px}
-  .head{padding:10px 12px;margin-bottom:10px}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
-</head>
-<body>
-<div class="wrap">
-<aside>
-  <div class="logo">archivo <b>rio.</b></div>
-  <div class="sub">@Quifque · cultura digital</div>
-  <nav id="nav">
-    <a href="#portada" class="on">portada</a>
-    <a href="#archivo">01 archivo</a>
-    <a href="#cuaderno">02 cuaderno</a>
-    <a href="#videoclips">03 videoclips</a>
-    <a href="#mural">04 mural / trasteo</a>
-    <a href="#sobre">05 sobre mí</a>
-    <a href="#ahora">06 ahora</a>
-  </nav>
-  <div class="badges">
-    <a class="badge b1" href="https://letterboxd.com/Quifque/">LETTERBOXD @Quifque</a>
-    <a class="badge b2" href="https://www.backloggd.com/u/Quifque/">BACKLOGGD @Quifque</a>
-    <a class="badge b3" href="https://instagram.com/quifque">INSTAGRAM @quifque</a>
-    <a class="badge b4" href="#ahora">AHORA MISMO</a>
-  </div>
-  <div class="count">actualizado: a mano<br><button id="lang" type="button" style="font:inherit;background:#101a2a;color:#fff;border:1px solid #5ea8ff;padding:4px 8px;cursor:pointer">ES / EN</button><br><span class="note" style="color:#ffb3ab">cajas rectas, prometido</span></div>
-</aside>
-
-<main>
-<section class="sec on" id="portada">
-  <div class="head blue">
-    <div class="kicker">enrique río · editor</div>
-    <h1>crítica de cine<br>y videojuegos.</h1>
-    <p>Soy editor y estudiante de comunicación audiovisual. Me interesan el cine, los videojuegos y la cultura de internet, especialmente cómo las comunidades digitales transforman nuestra manera de contar historias. <span class="note">← toca las secciones</span></p>
-  </div>
-  <div class="grid">
-    <div class="card"><span class="tag">jugando</span><h2>Yo-kai Watch</h2><p>A mitad. El resto, en Backloggd.</p></div>
-    <div class="card"><span class="tag">viendo / opinando</span><h2>Letterboxd</h2><p>@Quifque, recién organizado.</p></div>
-    <div class="card"><span class="tag">editando</span><h2>Videoclip</h2><p>Un clip para un amigo, en su sección.</p></div>
-  </div>
-</section>
-
-<section class="sec" id="archivo">
-  <div class="head blue"><div class="kicker">01 / archivo</div><h1>obras y proyectos</h1><p>Imagen en movimiento, historias interactivas y comunicación digital. Una selección de trabajos y proyectos en marcha.</p></div>
-  <div class="grid">
-    <div class="card"><span class="tag">AR/01 · VIDEOENSAYO</span><h2>Videoensayo sobre videojuegos</h2><p>Una lectura audiovisual del lenguaje, el diseño y los mundos del videojuego.</p><p class="mono">En preparación</p></div>
-    <div class="card"><span class="tag">AR/02 · REPORTAJE</span><h2>Reportaje transmedia</h2><p>Una historia que se construye a través de distintos formatos y plataformas.</p><p class="mono">En preparación</p></div>
-    <div class="card"><span class="tag">AR/03 · INTERACTIVO</span><h2>Mod de Stardew Valley</h2><p>Una exploración de la creación y modificación de videojuegos.</p><p class="mono">Proyecto personal · En desarrollo</p></div>
-    <div class="card"><span class="tag">AR/04 · REDES</span><h2>Redes de Seis Pelas</h2><p>Planificación y publicación de contenido para el colectivo audiovisual.</p><p class="mono">366.000 visualizaciones · Colectivo</p></div>
-    <div class="card"><span class="tag">AR/05 · CRÍTICA</span><h2>Crítica de cine y videojuegos</h2><p>Cine en Letterboxd, juegos en Backloggd, como @Quifque.</p></div>
-    <div class="card"><span class="tag">AR/06 · COLABORACIÓN</span><h2>Seis Pelas</h2><p>Colaboración audiovisual: actor, guionista y técnico. Al final, no de portada.</p><p><a href="https://www.youtube.com/@seispelas">YouTube ↗</a> · <a href="https://www.instagram.com/seis.pelas/">Instagram ↗</a> · <a href="https://www.tiktok.com/@seis.pelas">TikTok ↗</a></p></div>
-  </div>
-  <div class="diary"><div class="card"><h2>La Sala · Cenizas · Mala Leche</h2><p>Cortos de Seis Pelas en su canal.</p><div class="grid" style="margin-top:10px">
-  <div class="vid" style="padding:0"><iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/4G2qDZLCGhM" title="La Sala — cortometraje de Seis Pelas" loading="lazy" allowfullscreen style="border:0"></iframe></div>
-  <div class="vid" style="padding:0"><iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/gT90f00a43U" title="Cenizas — corto de Seis Pelas" loading="lazy" allowfullscreen style="border:0"></iframe></div>
-  <div class="vid" style="padding:0"><iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/xyjN12RLN60" title="Mala Leche — vídeo de Seis Pelas" loading="lazy" allowfullscreen style="border:0"></iframe></div>
-  </div></div></div>
-</section>
-
-<section class="sec" id="cuaderno">
-  <div class="head green"><div class="kicker">02 / cuaderno</div><h1>lo que veo, lo que juego</h1></div>
-  <div class="grid2">
-    <div class="card"><span class="tag">cine</span><h2>Letterboxd @Quifque</h2><p>Diario, notas y listas. Recién revisado.</p><p><a href="https://letterboxd.com/Quifque/">abrir ↗</a></p></div>
-    <div class="card"><span class="tag">juegos</span><h2>Backloggd @Quifque</h2><p>26 pendientes visibles · unas 567 h · secuelas ocultas hasta jugar el anterior.</p><p><a href="https://www.backloggd.com/u/Quifque/">abrir ↗</a></p></div>
-  </div>
-  <div class="diary">
-    <div class="card"><span class="mono">entradas tipo diario, con fecha, aquí debajo.</span> <span class="note">sin convertirlo en blog de empresa</span></div>
-  </div>
-</section>
-
-<section class="sec" id="videoclips">
-  <div class="head black">
-    <div class="kicker"><span class="rec">● REC</span> 00:00:00:00</div>
-    <h1>videoclips</h1>
-    <p>Un clip editado para un amigo.</p>
-  </div>
-  <div class="grid2">
-    <div class="card"><div class="vid" style="padding:0"><iframe src="https://www.youtube-nocookie.com/embed/v-ELbB14AeE" title="C H A N Q - Mi Rojizo Corazón" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="width:100%;height:100%;border:0;display:block"></iframe></div><p class="note">C H A N Q — Mi Rojizo Corazón · edición y montaje</p></div>
-  </div>
-</section>
-
-<section class="sec" id="mural">
-  <div class="pcb">
-    <span class="sticker">⚠ GARANTÍA ANULADA SI SE RETIRA ESTA ETIQUETA</span>
-    <h1 style="color:#fff">mural / trasteo</h1>
-    <p>Otras exploraciones: tecnología e imagen, en paralelo.</p>
-    <div class="grid">
-      <div class="card"><h2><a href="/mural/">Mural de fotos</a></h2><p>44 fotos, pieza personal: una pared que crece foto a foto.</p></div>
-      <div class="card"><h2>Consolas y modding</h2><p>Homebrew, preservación y trasteo de hardware.</p></div>
-      <div class="card"><h2>NFC y mapping</h2><p>Experiencias con tecnología NFC e imagen en movimiento sobre superficies.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="sobre">
-  <div class="head">
-    <div class="kicker">05 / sobre mí · contacto</div>
-    <h1>ficha personal</h1>
-    <p>Enrique Rio. Editor · Crítica de cine y videojuegos · Cultura digital.</p>
-    <p>Estudiante de Creación y Comunicación Audiovisual en la Universidad de Salamanca (USAL). Editor y guionista; también he trabajado como actor y técnico audiovisual.</p>
-    <p class="mono">FORMACIÓN: Creación y Comunicación Audiovisual · USAL<br>IDIOMAS: Inglés C2 (Cambridge) · Francés B1<br>HERRAMIENTAS: Adobe · Paquete Office · Informática<br>BASE: Salamanca · Madrid</p>
-    <p>Foto: pendiente, sin stock. <span class="note">la mía cuando toque</span></p>
-    <p class="mono">Sé usarla porque en este siglo toca saber usarla; la uso como herramienta, y el criterio y las decisiones creativas siguen siendo humanos</p>
-    <p>¿Tienes un proyecto en mente? <a href="mailto:enriperezrio@gmail.com">enriperezrio@gmail.com ↗</a></p>
-  </div>
-</section>
-
-<section class="sec" id="ahora">
-  <div class="head brown"><div class="kicker">06 / ahora · actualizado a mano</div><h1>ahora mismo</h1></div>
-  <div class="row"><div class="lab" style="background:#cfe2f7">jugando</div><div class="card">Yo-kai Watch, a mitad. Pendientes ordenados por horas en Backloggd.</div></div>
-  <div class="row"><div class="lab" style="background:#d7ecd9">viendo</div><div class="card">Letterboxd @Quifque, recién organizado.</div></div>
-  <div class="row"><div class="lab" style="background:#f3d9d7">editando</div><div class="card">Esta web, a mano.</div></div>
-</section>
-
-<p class="foot">© Archivo Rio · Enrique Rio · hecho a mano, cajas rectas</p>
-</main>
-</div>
+<section id="exploraciones"><div class="section-title"><span class="kicker">05 / LAB</span><h2><span data-en="Other explorations">Otras exploraciones</span></h2></div><div class="lab"><div class="grid"><article class="panel"><h3><span data-en="Photo mural">Mural de fotos</span></h3><p><span data-en="A personal wall that grows photo by photo.">Una pared personal que crece foto a foto.</span></p><a href="/mural/"><span data-en="Open mural">Abrir mural</span> ↗</a></article><article class="panel"><h3><span data-en="Consoles and modding">Consolas y modding</span></h3><p><span data-en="Preservation and hardware tinkering.">Preservación y trasteo de hardware.</span></p></article><article class="panel"><h3>NFC / mapping</h3><p><span data-en="NFC experiences and moving images on surfaces.">Experiencias con NFC e imagen en movimiento sobre superficies.</span></p></article></div></div></section>
+<section id="sobre-mi"><div class="section-title"><span class="kicker">06 / <span data-en="PROFILE">PERFIL</span></span><h2><span data-en="About me">Sobre mí</span></h2></div><div class="panel"><p><span data-en="Audiovisual Creation and Communication student at the University of Salamanca. Editor and screenwriter with experience as an actor and audiovisual technician.">Estudiante de Creación y Comunicación Audiovisual en la Universidad de Salamanca. Editor y guionista, con experiencia como actor y técnico audiovisual.</span></p><div class="facts"><div class="fact"><strong><span data-en="Languages">Idiomas</span></strong><span data-en="English C2 (Cambridge) · French B1">Inglés C2 (Cambridge) · Francés B1</span></div><div class="fact"><strong><span data-en="Tools">Herramientas</span></strong>Adobe · Office · <span data-en="Computing">Informática</span></div><div class="fact"><strong><span data-en="Based in">Base</span></strong>Salamanca · Madrid</div><div class="fact"><strong><span data-en="Interests">Intereses</span></strong><span data-en="Film · Games · Internet">Cine · Videojuegos · Internet</span></div></div></div></section>
+<section id="contacto"><div class="head"><div class="kicker">07 / <span data-en="CONTACT">CONTACTO</span></div><h2><span data-en="Get in touch">Hablemos</span></h2><p><a href="mailto:enriperezrio@gmail.com">enriperezrio@gmail.com ↗</a></p></div></section>
+<footer><span class="foot">© Archivo Rio · Enrique Rio</span><details class="note-window"><summary><span data-en="Process note">Nota de proceso</span></summary><p><span data-en="I use AI to support my creative process. I make the editorial decisions.">Uso la IA como apoyo en mi proceso creativo. Las decisiones editoriales las tomo yo.</span></p></details></footer>
+</div></main></div>
 <script>
-const links=[...document.querySelectorAll('#nav a')],secs=[...document.querySelectorAll('.sec')];
-function go(){
-  const id=(location.hash||'#portada').slice(1);
-  const valid=secs.some(s=>s.id===id)?id:'portada';
-  secs.forEach(s=>s.classList.toggle('on',s.id===valid));
-  links.forEach(a=>a.classList.toggle('on',a.hash==='#'+valid));
-  window.scrollTo(0,0);
-}
-addEventListener('hashchange',go);go();
-const EN={'portada':'home','01 archivo':'01 archive','02 cuaderno':'02 notebook','03 videoclips':'03 music videos','04 mural / trasteo':'04 mural / tinkering','05 sobre mí':'05 about me','06 ahora':'06 now','crítica de cine':'film and video game','y videojuegos.':'criticism.','obras y proyectos':'works and projects','lo que veo, lo que juego':'what I watch, what I play','ficha personal':'personal file','ahora mismo':'right now','jugando':'playing','viendo / opinando':'watching / reviewing','editando':'editing','viendo':'watching'};
-let lang=localStorage.getItem('archivo-rio-lang')||'es';
-function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('nav a,h1,.tag,.lab').forEach(el=>{if(!el.dataset.es)el.dataset.es=el.textContent.trim();el.textContent=lang==='en'?(EN[el.dataset.es]||el.dataset.es):el.dataset.es;});}
-document.getElementById('lang').onclick=()=>{lang=lang==='es'?'en':'es';localStorage.setItem('archivo-rio-lang',lang);applyLang();};
-applyLang();
-</script>
-</body>
-</html>
+let lang='es';
+const translations=[...document.querySelectorAll('[data-en]')].map(el=>({el,es:el.textContent,en:el.dataset.en}));
+function setLanguage(value){lang=value;document.documentElement.lang=value;translations.forEach(x=>x.el.textContent=x[value]);document.querySelectorAll('.language').forEach(b=>b.textContent=value==='es'?'ES / EN':'EN / ES');}
+document.querySelectorAll('.language').forEach(b=>b.addEventListener('click',()=>setLanguage(lang==='es'?'en':'es')));
+document.querySelectorAll('.mobile-head nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.mobile-head details').open=false));
+document.querySelectorAll('.play').forEach(b=>b.addEventListener('click',()=>{const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.video+'?autoplay=1';f.title=b.dataset.title;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.parentElement.replaceChildren(f);}));
+</script></body></html>
